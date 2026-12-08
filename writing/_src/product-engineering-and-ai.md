@@ -126,5 +126,3 @@ What won’t change is the need for curious, learning-focused, and technically-m
 - [Black Mirror S7E1: Common People](https://en.wikipedia.org/wiki/Common_People_(Black_Mirror))
 
 - [Synthstrom Deluge](https://synthstrom.com/product/deluge/)
-
-<div class="article-social-activity z-[201]

@@ -122,5 +122,3 @@ Then stop reading the notes, and just ask.
 And Dave, if you're reading this: no hard feelings. The AI told on you, not me. 😉
 
 **Update:** Since I wrote this, the little cron runner has grown into [Roosta](https://github.com/m0nkmaster/roosta). I still keep my notes and skills in Markdown. Roosta runs the jobs, and now I have a board where I can see what needs my attention.
-
-<div class="article-social-activity z-[201]
