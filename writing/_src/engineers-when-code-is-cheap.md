@@ -43,7 +43,7 @@ I think that's the part that changes. Being product focused and having taste sto
 
 ## Invest in people, not just tools
 
-It's tempting to look for tooling to fix this. What I think we need to do is give engineers the time and space to grow those skills: writing specs, and being asked to solve customer needs rather than implement someone else's idea. On the ground, that could mean less ambiguous tickets, a much closer working relationship with product people and learning from them, and working closely with the non-engineers building their own tools, who are probably further along in some ways than we give them credit for.
+It's tempting to look for tooling to fix this. What I think we need to do is give engineers the time and space to grow those skills: writing specs, and being asked to solve customer needs rather than implement someone else's idea. On the ground, that could mean more ambiguous tickets with more scope for engineers to shape the solution, a much closer working relationship with product people and learning from them, and working closely with the non-engineers building their own tools, who are probably further along in some ways than we give them credit for.
 
 It won't change overnight, and I'm sure bigger organisations will generally move slower than others, but the sooner we start, the easier it'll be. I know this is difficult to talk about, and the me from three years ago would be laughing in my face, but having seen this from both sides I'm fairly sure it's coming. I don't think companies still producing software in more traditional ways will be able to compete on speed to market, adaptability, reacting to market trends and, over time, quality. Yes, quality.
 
