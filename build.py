@@ -76,7 +76,7 @@ def render(content, title, desc, url):
 posts = sorted((parse(p) for p in SRC.glob("*.md")), key=lambda m: m["date"], reverse=True)
 
 for p in posts:
-    body = markdown.markdown(p["body"], extensions=["fenced_code", "sane_lists", "md_in_html"])
+    body = markdown.markdown(p["body"], extensions=["fenced_code", "sane_lists", "md_in_html", "footnotes"])
     orig = (f'<p class="orig">Originally published on '
             f'<a href="{html.escape(p["original"])}" rel="noopener">LinkedIn</a>.</p>'
             if p["original"] else "")
