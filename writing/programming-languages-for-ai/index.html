@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M8LV8Z5P');</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What would a programming language look like if we designed it for AI? | Rob MacDonald</title>
+  <meta name="description" content="How many of the decisions we&#x27;ve made over the years around programming language design would we make again today?">
+  <link rel="canonical" href="https://robmacdonald.com/writing/programming-languages-for-ai/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What would a programming language look like if we designed it for AI?">
+  <meta property="og:description" content="How many of the decisions we&#x27;ve made over the years around programming language design would we make again today?">
+  <meta property="og:url" content="https://robmacdonald.com/writing/programming-languages-for-ai/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/writing/article.css">
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8LV8Z5P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <header class="top">
+    <a href="/" class="home">Rob<span class="accent">.</span>MacDonald</a>
+    <a href="/writing/" class="nav">Writing</a>
+  </header>
+  <main>
+    <article>
+      <p class="meta"><time datetime="2026-12-31">31 December 2026</time> &middot; 8 min read</p>
+      <h1>What would a programming language look like if we designed it for AI?</h1>
+      <p class="lede">How many of the decisions we&#x27;ve made over the years around programming language design would we make again today?</p>
+      <div class="prose">
+<p>I came across <a href="https://github.com/anomalyco/blood">Blood</a> recently, a new programming language from Anomaly, the company behind OpenCode.</p>
+<p>Having spent a bit of time looking into it with AI, it turns out there are quite a few people developing programming languages with the express aim of making it easier for AI to write software.</p>
+<h2>Who are we designing programming languages for?</h2>
+<p>Much of the evolution of programming languages has been about making life easier for developers. Abstracting away some of the complexities of the underlying hardware, making code easier to read and maintain, reducing the amount of boilerplate we have to write, managing memory for us etc.</p>
+<p>Take garbage collection as an example.</p>
+<p>We've been quite happy in a number of languages to accept some additional memory consumption and runtime overhead in return for developers largely being able to forget about memory management.</p>
+<p>Rust takes a different approach. It places considerably more responsibility on the developer to think about ownership and the lifetime of data, with the compiler checking that they've got it right. There's a learning curve associated with that and it can be quite frustrating at times, particularly when you're first getting to grips with it.</p>
+<p>If an AI agent is writing the majority of the code, how much of that friction do we still care about??</p>
+<p>There's obviously still a cost associated with the agent getting it wrong, going back to the compiler and having another go. We're also likely to want to understand what it's written at some point.</p>
+<p>But the balance of those trade-offs probably changes quite considerably.</p>
+<h2>Blood</h2>
+<p>Blood's quite an interesting example of this.</p>
+<p>It's a general-purpose language which compiles to native code and WebAssembly, has compile-time memory management, no garbage collector and doesn't require explicit lifetime annotations.</p>
+<p>There's quite a bit of Rust in there from a syntax perspective, along with some ideas that'll be familiar to anyone who's used Effect in TypeScript.</p>
+<p>One of the things they've spent a considerable amount of time on is the speed of the feedback loop.</p>
+<p><a href="https://github.com/anomalyco/blood#readme">They report</a> being able to check a single line change to a compiler function in their own 3.6 million line codebase in around 200ms. The test runner can also work out which tests couldn't have been affected by a change and skip them.</p>
+<p>If you're working with coding agents you'll likely have sat watching one repeatedly make a change, compile, run some tests, read the output, make another change and go round again.</p>
+<p>Even relatively small improvements to the time that takes are going to add up quite quickly, particularly if you've got a number of agents working in parallel.</p>
+<p>Blood also has refinement types, which allow you to put constraints on the values a type can hold.</p>
+<pre><code class="language-blood">type Month = u8 where self &gt;= 1 &amp;&amp; self &lt;= 12
+</code></pre>
+<p>So if an agent writes some code that passes 13 into a function expecting a month, the compiler can tell it immediately that it's got it wrong. For values coming from an external source there's a corresponding runtime check.</p>
+<p>You can achieve much the same thing in a number of existing languages with a bit of additional code. Having a conventional way of expressing it in the language itself means an agent can reasonably expect to encounter the same pattern wherever it's working.</p>
+<p>There's a similar approach to dependency injection. Functions declare the services they depend on and you can substitute implementations of those services when testing. Filesystems, clocks, network access and the like.</p>
+<p>It's very early days though. The authors are quite open about there being <a href="https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md">gaps in the ownership checker</a> which currently allow some unsafe programs to compile. There's also no commitment to backwards compatibility before 1.0.</p>
+<h2>What else is out there?</h2>
+<p>I was quite surprised by the number of other languages being developed in this space, and how differently they're approaching it.</p>
+<p>These are a few of the ones that came up.</p>
+<div aria-label="Programming language comparison" class="comparison" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>What's interesting about it</th>
+<th>Potential downsides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/anomalyco/blood">Blood</a></td>
+<td>Native performance, fast compiler feedback, ownership and integrated testing</td>
+<td>Very early in its development, with some known memory safety issues</td>
+</tr>
+<tr>
+<td><a href="https://www.moonbitlang.com/">MoonBit</a></td>
+<td>An AI-native development toolchain with support for native code, JavaScript and WebAssembly</td>
+<td>Still a relatively small ecosystem compared with the more established languages</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sunholo-data/ailang">AILANG</a></td>
+<td>Purely functional, with explicit side effects and support for formal verification</td>
+<td>Quite a departure from how a lot of developers are used to writing software</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rfunix/kodo">Kōdo</a></td>
+<td>Tracks AI authorship, confidence and human review, with the compiler able to enforce review policies</td>
+<td>Relies in part on how accurately an agent can assess its own work</td>
+</tr>
+<tr>
+<td><a href="https://github.com/quod-lang/quodlang">Quodlang</a></td>
+<td>Uses a theorem prover to check implementations against contracts and generates Python, C# and Rust</td>
+<td>Someone still has to get the contracts right, and proving them can be quite involved</td>
+</tr>
+<tr>
+<td><a href="https://github.com/promise-language/promise">Promise</a></td>
+<td>Makes ownership, mutability and error handling explicit to reduce ambiguity for agents</td>
+<td>Some fairly unfamiliar syntax and a young compiler</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fluxon-lang/fluxon">Fluxon</a></td>
+<td>Designed to minimise token usage and the number of ways an agent can express the same thing</td>
+<td>Currently interpreted, and some of the benefits for agents may come at the expense of human readability</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lhaig/intent">Intent</a></td>
+<td>Contract-first development with multiple compilation targets</td>
+<td>Another layer to understand when something goes wrong in the generated application</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Some of these are fairly experimental projects. I've been looking at what they're trying to achieve and how they're going about it. I've not tried building anything substantial in them.</p>
+<h2>How much choice do we actually want?</h2>
+<p>There's an interesting assumption behind a few of these languages that giving a developer lots of different ways of achieving the same thing is potentially quite unhelpful when that developer is an AI.</p>
+<p>Think about the amount of time we've spent agreeing coding standards, project structures, preferred libraries, approaches to error handling etc. Then writing that all down in README files, contributing guides and more recently AGENTS.md and CLAUDE.md files.</p>
+<p>Quite a bit of what we're doing with coding agents at the moment is providing additional context to narrow down the choices available to them.</p>
+<p>If there's only one conventional way of doing something in a language, how much of that context do we still need to provide?</p>
+<p>There's a cost to all of this context. It uses tokens, takes up space in the context window and gives the agent more instructions to reconcile with whatever else it's been asked to do.</p>
+<p>Equally, there's a fairly obvious advantage to using a language like Python or TypeScript given how much code the models have already seen written in those languages.</p>
+<p>I'd be interested to see how much of that advantage you can offset through the design of a language and its tooling.</p>
+<h2>What are we going to be reviewing?</h2>
+<p><a href="https://github.com/quod-lang/quodlang">Quodlang</a> is probably worth a look in its own right.</p>
+<p>The idea is that you describe what a piece of code should do through a contract and use a theorem prover to establish whether the implementation satisfies that contract.</p>
+<p>As a fairly trivial example, imagine we're making a change to the way we calculate refunds.</p>
+<p>We might specify that a refund can never be negative, that it can't exceed the amount originally paid and that the total of any previous refunds plus the new one can't exceed that amount either.</p>
+<p>An agent writes the implementation and we can check whether those conditions hold across the range of inputs the contract allows.</p>
+<p>Now imagine we've subsequently agreed that under certain circumstances we'll also refund the original delivery charge.</p>
+<p>Depending on how we've defined the amount originally paid, we may well have just invalidated one of our original assumptions.</p>
+<p>Someone needs to make a decision about that. There's every possibility the original implementation was doing exactly what we'd asked it to do.</p>
+<p>I wonder how much of our time in future we'll spend reviewing changes to those contracts. Particularly if the tooling can show us which existing behaviours would change as a result of a proposed amendment.</p>
+<p>There's something quite appealing about being able to have that conversation with someone who understands the business rules but wouldn't ordinarily get involved in a code review.</p>
+<p>There's also a fairly obvious problem if we ask the same agent to interpret an ambiguous requirement, write the contract, implement it and verify that the two agree.</p>
+<h2>Do we even need a new language?</h2>
+<p>Quite a few of the ideas being explored here have been around for years. Design by contract, formal verification, property-based testing, effect systems, ownership etc.</p>
+<p>Some have had fairly limited adoption in mainstream application development, presumably in part because of the additional effort involved in using them.</p>
+<p>AI potentially changes the economics of that.</p>
+<p>If writing and maintaining a formal specification for a piece of business logic previously took considerably longer than writing the implementation, it was likely quite difficult to justify for a lot of applications.</p>
+<p>If an agent can do much of that work, perhaps we'll revisit some of those decisions.</p>
+<p>The other option of course is that the languages we're already using adopt some of these ideas, or we build the tooling around them. Quodlang being able to generate Rust, Python and C# is quite interesting in that respect. You could potentially apply that approach to a relatively small part of an existing application.</p>
+<p>I quite like the direction this is heading in. We've spent a lot of time over the last few years looking at how we can improve the models and the agents that work with our existing development tools. It seems fairly reasonable to look at what we'd change about those tools given who's now using them.</p>
+<p>How far do we take that though?</p>
+<p>If we get to the point where we're rarely writing the implementation ourselves, how important is it that the underlying language is one we'd choose to write by hand?</p>
+<p>And how much does that answer change at 3am when something's gone wrong in production and we're trying to work out why??</p>
+<p>Keen to hear people's thoughts.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="footer"><a href="/">&larr; robmacdonald.com</a> &middot; &copy; 2026</footer>
+</body>
+</html>

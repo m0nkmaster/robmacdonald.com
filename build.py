@@ -76,8 +76,8 @@ def render(content, title, desc, url):
 posts = sorted((parse(p) for p in SRC.glob("*.md")), key=lambda m: m["date"], reverse=True)
 
 for p in posts:
-    body = markdown.markdown(p["body"], extensions=["fenced_code", "sane_lists", "md_in_html"])
-    orig = (f'<p class="orig">Originally published on '
+    body = markdown.markdown(p["body"], extensions=["fenced_code", "sane_lists", "md_in_html", "tables"])
+    orig = (f'\n      <p class="orig">Originally published on '
             f'<a href="{html.escape(p["original"])}" rel="noopener">LinkedIn</a>.</p>'
             if p["original"] else "")
     content = f"""    <article>
@@ -86,8 +86,7 @@ for p in posts:
       <p class="lede">{html.escape(p['description'])}</p>
       <div class="prose">
 {body}
-      </div>
-      {orig}
+      </div>{orig}
     </article>"""
     out = ROOT / "writing" / p["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
